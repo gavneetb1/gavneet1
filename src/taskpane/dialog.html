@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Signature Wizard</title>
+  <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+  <link rel="stylesheet" href="dialog.css" />
+  <style>
+    .wizard-step { display: none; }
+    .wizard-step.active { display: block; }
+    .wizard-nav { margin-top: 20px; }
+    .preview-box { background: #f3e6ff; padding: 16px; border-radius: 8px; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <!-- Step 1: Name -->
+  <div class="wizard-step active" id="step-1">
+    <h2>Step 1: Enter your name</h2>
+    <input type="text" id="name" placeholder="Your name" />
+      <button id="next-1">Next</button>
+  </div>
+  <!-- Step 2: School -->
+  <div class="wizard-step" id="step-2">
+    <h2>Step 2: Enter your school</h2>
+    <input type="text" id="school" placeholder="Your school" />
+      <button id="back-2">Back</button>
+      <button id="next-2">Next</button>
+  </div>
+  <!-- Step 3: Style -->
+  <div class="wizard-step" id="step-3">
+    <h2>Step 3: Choose signature style</h2>
+    <select id="style">
+      <option value="formal">Formal</option>
+      <option value="casual">Casual</option>
+      <option value="academic">Academic</option>
+    </select>
+      <button id="back-3">Back</button>
+      <button id="next-3">Next</button>
+  </div>
+  <!-- Step 4: Preview -->
+  <div class="wizard-step" id="step-4">
+    <h2>Step 4: Preview and confirm</h2>
+    <div class="preview-box" id="signature-preview"></div>
+    <div class="wizard-nav">
+      <button id="back-4">Back</button>
+      <button id="confirm">Insert Signature</button>
+    </div>
+  </div>
+  <script>
+    Office.onReady(() => {
+      let state = {
+        name: "",
+        school: "",
+        style: "formal"
+      };
+      let currentStep = 1;
+
+      function showStep(step) {
+        for (let i = 1; i <= 4; i++) {
+          document.getElementById(`step-${i}`).classList.remove("active");
+        }
+        document.getElementById(`step-${step}`).classList.add("active");
+        currentStep = step;
+        if (step === 4) updatePreview();
+      }
+
+      function updatePreview() {
+        const { name, school, style } = state;
+        let signature = "";
+        if (style === "formal") {
+          signature = `<strong>${name}</strong><br><em>${school}</em>`;
+        } else if (style === "casual") {
+          signature = `${name} 😊<br>${school}`;
+        } else if (style === "academic") {
+          signature = `${name},<br><span style="color: #004080;">${school}</span>`;
+        }
+        document.getElementById("signature-preview").innerHTML = signature;
+      }
+
+      // Step 1
+      document.getElementById("next-1").onclick = function () {
+        const name = document.getElementById("name").value.trim();
+        if (!name) {
+          alert("Please enter your name.");
+          return;
+        }
+        state.name = name;
+        showStep(2);
+      };
+
+      // Step 2
+      document.getElementById("back-2").onclick = function () { showStep(1); };
+      document.getElementById("next-2").onclick = function () {
+        const school = document.getElementById("school").value.trim();
+        if (!school) {
+          alert("Please enter your school.");
+          return;
+        }
+        state.school = school;
+        showStep(3);
+      };
+
+      // Step 3
+      document.getElementById("back-3").onclick = function () { showStep(2); };
+      document.getElementById("next-3").onclick = function () {
+        state.style = document.getElementById("style").value;
+        showStep(4);
+      };
+
+      // Step 4
+      document.getElementById("back-4").onclick = function () { showStep(3); };
+      document.getElementById("confirm").onclick = function () {
+        // Send the signature data as a pipe-delimited string
+        Office.context.ui.messageParent(
+          `${state.name}|${state.school}|${state.style}`
+        );
+      };
+    });
+  </script>
+</body>
+</html>

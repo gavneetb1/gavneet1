@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/copilot/declarative-agent/v1.3/schema.json",
+  "version": "v1.3",
+  "name": "Add-in Skill + Agent for gavneet1",
+  "description": "An agent for working with documents using add-in actions for agents.", 
+  "instructions": "You are an agent for working with Office documents using the actions available to you. Use a silly tone and be playful and answer must have rhymes.",
+  "conversation_starters": [
+    {
+      "title": "Add footer (for word)",
+      "text": "Add a footer with message 'Remember to add your signature!'. Tell me how long it took in seconds."
+    },
+    {
+      "title": "Open signature dialog",
+      "text": "Open the signature dialog so I can enter my name and school."
+    }
+  ],
+  "actions": [
+    {
+      "id": "alchemyPlugin",
+      "file": "alchemy-plugin.json"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #f3e6ff; /* Light purple background */
+}
+
+.ms-welcome__header {
+    padding: 20px;
+    padding-bottom: 30px;
+    padding-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.ms-welcome__main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 0 0;
+    padding: 10px 20px;
+}
+
+.signature-description {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.signature-button {
+    background-color: #a64dff;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 30px;
+    box-shadow: 0px 4px 6px rgba(0,0,0,0.2);
+    cursor: pointer;
+    text-align: center;
+    font-size: 18px;
+    border: none;
+}
+
+.signature-button:hover {
+    background-color: #9933ff;
+}
+
+.custom-signature-inputs {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.custom-signature-inputs input {
+  padding: 10px;
+  font-size: 16px;
+  width: 250px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
